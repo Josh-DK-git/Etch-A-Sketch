@@ -2,6 +2,10 @@ console.log("Testing");
 let body=document.querySelector("body");
 function generateDivs()
 {
+	let container=document.createElement("div");
+	let widthScreen=window.screen.innerWidth;
+	
+	container.setAttribute("style","width:"+${widthScreen);
 	for(let i=0;i<16;i++)
 	{
 		let mainDiv=document.createElement("div");
@@ -12,7 +16,8 @@ function generateDivs()
 			secondaryDiv.setAttribute("class","gridB");
 			mainDiv.appendChild(secondaryDiv);
 		}
-		body.appendChild(mainDiv);
+		container.appendChild(mainDiv);
 	}
+	body.appendChild(container);
 }
 generateDivs();
