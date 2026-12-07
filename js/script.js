@@ -5,6 +5,7 @@ function generateDivs(input)
 	let container=document.createElement("div");
 	let widthScreen=window.innerWidth;
 	let heightScreen=window.innerHeight;
+	let header=document.querySelector(".header");
 	let gridSpace;
 	let square=0;
 	widthScreen=widthScreen-100;
@@ -19,7 +20,7 @@ function generateDivs(input)
 		gridSpace=heightScreen/16;
 		square=heightScreen;
 	}
-
+	
 	for(let i=0;i<16;i++)
 	{
 		let mainDiv=document.createElement("div");

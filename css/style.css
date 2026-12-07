@@ -39,7 +39,9 @@ body
 	background-color:green;
 	transition:0s;
 }
-.gridA
+.header
 {
-	
+	display:flex;
+	justify-content:space-between;
+	gap:50px;
 }
