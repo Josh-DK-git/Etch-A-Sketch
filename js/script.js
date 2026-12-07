@@ -1,31 +1,37 @@
 console.log("Testing");
 let body=document.querySelector("body");
+let input=16;
+
+let container=document.createElement("div");
+let widthScreen=window.innerWidth;
+let heightScreen=window.innerHeight;
+let header=document.querySelector(".header");
+let gridSpace;
+let gridSpaceADD;
+let square=0;
+
 function generateDivs(input)
 {
-	let container=document.createElement("div");
-	let widthScreen=window.innerWidth;
-	let heightScreen=window.innerHeight;
-	let header=document.querySelector(".header");
-	let gridSpace;
-	let square=0;
 	widthScreen=widthScreen-100;
 	heightScreen=heightScreen-100;
 	if(widthScreen<heightScreen)
 	{
-		gridSpace=widthScreen/16;
+		gridSpaceADD=widthScreen;
+		gridSpace=widthScreen/input;
 		square=widthScreen;
 	}
 	else
 	{
-		gridSpace=heightScreen/16;
+		gridSpaceADD=heightScreen;
+		gridSpace=heightScreen/input;
 		square=heightScreen;
 	}
 	
-	for(let i=0;i<16;i++)
+	for(let i=0;i<input;i++)
 	{
 		let mainDiv=document.createElement("div");
 		mainDiv.setAttribute("class","gridA");
-		for(let b=0;b<16;b++)
+		for(let b=0;b<input;b++)
 		{
 			let secondaryDiv=document.createElement("div");
 			secondaryDiv.setAttribute("class","gridB");
@@ -52,4 +58,24 @@ function generateDivs(input)
 		});
 	}
 }
-generateDivs();
+generateDivs(input);
+
+let btns=document.querySelectorAll(".pixels");
+btns[0].addEventListener("click",(e)=>
+{
+	input++;
+	gridSpaceADD=gridSpaceADD/input;
+	let mainDiv=document.createElement("div");
+	mainDiv.setAttribute("class","gridA")
+	container.prepend(mainDiv);
+	let gridA=document.querySelectorAll(".gridA");
+	for(let i=0;i<gridA.length;i++)
+	{
+		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
+		console.log(gridA[i].style.height);
+	}
+});
+btns[1].addEventListener("click",(e)=>
+{
+	input--;
+});
