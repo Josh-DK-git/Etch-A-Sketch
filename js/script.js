@@ -49,6 +49,12 @@ function generateDivs(input)
 		gridA[i].setAttribute("style","width:100%;height:"+gridSpace.toString()+"px;");
 		console.log(gridA[i].style.height);
 	}
+	regenMouseOver(gridB);
+}
+generateDivs(input);
+function regenMouseOver(gridB)
+{
+	
 	for(let data of gridB)
 	{
 		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
@@ -58,8 +64,6 @@ function generateDivs(input)
 		});
 	}
 }
-generateDivs(input);
-
 let btns=document.querySelectorAll(".pixels");
 let exponentCancel=gridSpaceADD;
 btns[0].addEventListener("click",(e)=>
@@ -85,10 +89,12 @@ btns[0].addEventListener("click",(e)=>
 		gridB1.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
 		let gridB2=document.createElement("div");
 		gridB2.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
-		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
 		gridA[i].prepend(gridB1);
 		gridA[i].appendChild(gridB2);
+		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
 	}
+	let gridB=document.querySelectorAll(".gridB");
+	regenMouseOver(gridB);
 });
 btns[1].addEventListener("click",(e)=>
 {
