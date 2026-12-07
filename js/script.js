@@ -3,9 +3,9 @@ let body=document.querySelector("body");
 function generateDivs()
 {
 	let container=document.createElement("div");
-	let widthScreen=window.screen.innerWidth;
+	let widthScreen=window.innerWidth;
 	
-	container.setAttribute("style","width:"+${widthScreen);
+	container.setAttribute("style","width:"+widthScreen.toString()+"px");
 	for(let i=0;i<16;i++)
 	{
 		let mainDiv=document.createElement("div");
