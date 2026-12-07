@@ -33,7 +33,7 @@ function generateDivs(input)
 		container.appendChild(mainDiv);
 	}
 	body.appendChild(container);
-	container.setAttribute("style","width:"+square.toString()+"px;height:"+square.toString()+"px;");
+	container.setAttribute("style","border:1px solid black;width:"+square.toString()+"px;height:"+square.toString()+"px;");
 	let gridA=document.querySelectorAll(".gridA");
 	let gridB=document.querySelectorAll(".gridB");
 	console.log(gridB.length);
@@ -47,7 +47,7 @@ function generateDivs(input)
 		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
 		data.addEventListener("mouseover",(e)=>
 		{
-			data.style.backgroundColor="green";
+			data.style.backgroundColor="black";
 		});
 	}
 }
