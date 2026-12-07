@@ -25,9 +25,11 @@ function generateDivs()
 	for(let i=0;i<gridA.length;i++)
 	{
 		gridA[i].setAttribute("style","width:100%;height:"+gridSpace.toString()+"px;");
-		gridB[i].setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;");
 		console.log(gridA[i].style.height);
-		
+	}
+	for(let data of gridB)
+	{
+		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
 	}
 }
 generateDivs();
