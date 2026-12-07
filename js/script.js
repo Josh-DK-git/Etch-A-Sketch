@@ -4,9 +4,15 @@ function generateDivs()
 {
 	for(let i=0;i<16;i++)
 	{
-		let div=document.createElement("div");
-		div.setAttribute("class","gridA");
-		body.appendChild(div);
+		let mainDiv=document.createElement("div");
+		mainDiv.setAttribute("class","gridA");
+		for(let b=0;b<16;b++)
+		{
+			let secondaryDiv=document.createElement("div");
+			secondaryDiv.setAttribute("class","gridB");
+			mainDiv.appendChild(secondaryDiv);
+		}
+		body.appendChild(mainDiv);
 	}
 }
 generateDivs();
