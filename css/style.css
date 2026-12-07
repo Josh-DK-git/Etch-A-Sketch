@@ -6,13 +6,14 @@ body
 	padding:0;
 	box-sizing:border-box;
 	align-items:center;
+	height:100vh;
+	justify-content:flex-end;
 }
 .gridA
 {
 	margin:0;
 	padding:0;
 	width:100%;
-	background-color:blue;
 	display:flex;
 	justify-content:space-around;
 	box-sizing:border-box;
@@ -20,7 +21,7 @@ body
 .gridB
 {
 	width:100%;
-	background-color:red;
+	
 	display:flex;
 	justify-content:space-around;
 	box-sizing:border-box;
@@ -30,7 +31,8 @@ body
 }
 .container
 {
-	box-sizing:border-box;	
+	
+	border:1px solid black;	
 }
 .gridB:hover
 {
@@ -39,5 +41,5 @@ body
 }
 .gridA
 {
-	background-color:orange;
+	
 }

@@ -1,12 +1,14 @@
 console.log("Testing");
 let body=document.querySelector("body");
-function generateDivs()
+function generateDivs(input)
 {
 	let container=document.createElement("div");
 	let widthScreen=window.innerWidth;
 	let heightScreen=window.innerHeight;
 	let gridSpace;
 	let square=0;
+	widthScreen=widthScreen-100;
+	heightScreen=heightScreen-100;
 	if(widthScreen<heightScreen)
 	{
 		gridSpace=widthScreen/16;
@@ -43,6 +45,10 @@ function generateDivs()
 	for(let data of gridB)
 	{
 		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
+		data.addEventListener("mouseover",(e)=>
+		{
+			data.style.backgroundColor="green";
+		});
 	}
 }
 generateDivs();
