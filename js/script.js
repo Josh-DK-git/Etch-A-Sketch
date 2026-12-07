@@ -63,11 +63,17 @@ generateDivs(input);
 let btns=document.querySelectorAll(".pixels");
 btns[0].addEventListener("click",(e)=>
 {
-	input++;
+	input=input+2;
 	gridSpaceADD=gridSpaceADD/input;
-	let mainDiv=document.createElement("div");
-	mainDiv.setAttribute("class","gridA")
-	container.prepend(mainDiv);
+	
+	let mainDiv1=document.createElement("div");
+	mainDiv1.setAttribute("class","gridA")
+	
+	let mainDiv2=document.createElement("div");
+	mainDiv2.setAttribute("class","gridA");
+	
+	container.prepend(mainDiv1);
+	container.appendChild(mainDiv2);
 	let gridA=document.querySelectorAll(".gridA");
 	for(let i=0;i<gridA.length;i++)
 	{
