@@ -4,7 +4,7 @@ function generateDivs()
 {
 	let container=document.createElement("div");
 	let widthScreen=window.innerWidth;
-	let gridSpace=widthScreen/16;
+	let gridSpace=widthScreen/16-5;
 	for(let i=0;i<16;i++)
 	{
 		let mainDiv=document.createElement("div");
@@ -24,7 +24,7 @@ function generateDivs()
 	console.log(gridB.length);
 	for(let i=0;i<gridA.length;i++)
 	{
-		gridA[i].setAttribute("style",`width:100%;height:${gridSpace}px;`);
+		gridA[i].setAttribute("style","width:100%;height:"+gridSpace.toString()+"px;");
 		gridB[i].setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;");
 		console.log(gridA[i].style.height);
 		
