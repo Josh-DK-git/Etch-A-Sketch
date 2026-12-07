@@ -61,10 +61,11 @@ function generateDivs(input)
 generateDivs(input);
 
 let btns=document.querySelectorAll(".pixels");
+let exponentCancel=gridSpaceADD;
 btns[0].addEventListener("click",(e)=>
 {
 	input=input+2;
-	gridSpaceADD=gridSpaceADD/input;
+	gridSpaceADD=exponentCancel/input;
 	
 	let mainDiv1=document.createElement("div");
 	mainDiv1.setAttribute("class","gridA")
