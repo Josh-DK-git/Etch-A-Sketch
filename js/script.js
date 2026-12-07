@@ -4,8 +4,7 @@ function generateDivs()
 {
 	let container=document.createElement("div");
 	let widthScreen=window.innerWidth;
-	
-	container.setAttribute("style","width:"+widthScreen.toString()+"px");
+	let gridSpace=widthScreen/16;
 	for(let i=0;i<16;i++)
 	{
 		let mainDiv=document.createElement("div");
@@ -18,6 +17,15 @@ function generateDivs()
 		}
 		container.appendChild(mainDiv);
 	}
+
+	let gridA=document.querySelectorAll("gridA");
+	let gridB=document.querySelectorAll("gridB");
+	for(let i=0;i<gridA.length;i++)
+	{
+		gridA[i].setAttribute("style","width:100%;height:200px;");
+		gridB[i].setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;");
+	}
+	container.setAttribute("style","width:"+widthScreen.toString()+"px;height:"+widthScreen.toString()+"px;");
 	body.appendChild(container);
 }
 generateDivs();
