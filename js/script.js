@@ -17,15 +17,17 @@ function generateDivs()
 		}
 		container.appendChild(mainDiv);
 	}
-
-	let gridA=document.querySelectorAll("gridA");
-	let gridB=document.querySelectorAll("gridB");
+	body.appendChild(container);
+	container.setAttribute("style","width:"+widthScreen.toString()+"px;height:"+widthScreen.toString()+"px;");
+	let gridA=document.querySelectorAll(".gridA");
+	let gridB=document.querySelectorAll(".gridB");
+	console.log(gridB.length);
 	for(let i=0;i<gridA.length;i++)
 	{
-		gridA[i].setAttribute("style","width:100%;height:200px;");
+		gridA[i].setAttribute("style",`width:100%;height:${gridSpace}px;`);
 		gridB[i].setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;");
+		console.log(gridA[i].style.height);
+		
 	}
-	container.setAttribute("style","width:"+widthScreen.toString()+"px;height:"+widthScreen.toString()+"px;");
-	body.appendChild(container);
 }
 generateDivs();
