@@ -72,13 +72,21 @@ btns[0].addEventListener("click",(e)=>
 	let mainDiv2=document.createElement("div");
 	mainDiv2.setAttribute("class","gridA");
 	
+	let mainDiv3=document.createElement("div");
+	mainDiv3.setAttribute("class","gridA");	
+	
 	container.prepend(mainDiv1);
 	container.appendChild(mainDiv2);
 	let gridA=document.querySelectorAll(".gridA");
 	for(let i=0;i<gridA.length;i++)
 	{
+		let gridB1=document.createElement("div");
+		gridB1.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
+		let gridB2=document.createElement("div");
+		gridB2.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
 		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
-		console.log(gridA[i].style.height);
+		gridA[i].prepend(gridB1);
+		gridA[i].appendChild(gridB2);
 	}
 });
 btns[1].addEventListener("click",(e)=>
