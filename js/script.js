@@ -60,7 +60,10 @@ function regenMouseOver(gridB)
 		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
 		data.addEventListener("mouseover",(e)=>
 		{
-			data.style.backgroundColor="black";
+			if(data.style.backgroundColor!=="black")
+			{
+				data.style.backgroundColor="black";
+			}
 		});
 	}
 }
