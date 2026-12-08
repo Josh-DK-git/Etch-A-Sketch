@@ -185,16 +185,18 @@ btns[1].addEventListener("click",(e)=>
 	//regenMouseOver(gridB,switch1);
 	
 });
-btns[0]
+btns[0].addEventListener("click",(e)=>
 {
+	console.log("reset button");
 	for(let gridb of sheet.cssRules)
 	{
-		if(gridb.selectorText==="gridB")
+		if(gridb.selectorText==".gridB")
 		{
-			gridB.style.backgroundColor="white";
+			console.log("testing");
+			gridb.style.backgroundColor="blue";
 		}
 	}
-}
+});
 btns[1].addEventListener("click",(e)=>
 {
 	input--;
