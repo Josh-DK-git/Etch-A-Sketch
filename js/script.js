@@ -1,4 +1,4 @@
-console.log("Testing");
+//console.log("Testing");
 let body=document.querySelector("body");
 let input=16;
 const sheet=document.styleSheets[0];
@@ -45,11 +45,22 @@ function generateDivs(input)
 	container.setAttribute("style","border:1px solid black;width:"+square.toString()+"px;height:"+square.toString()+"px;");
 	let gridA=document.querySelectorAll(".gridA");
 	let gridB=document.querySelectorAll(".gridB");
-	console.log(gridB.length);
+	//console.log(gridB.length);
 	for(let i=0;i<gridA.length;i++)
 	{
-		gridA[i].setAttribute("style","width:100%;height:"+gridSpace.toString()+"px;");
-		console.log(gridA[i].style.height);
+		//gridA[i].setAttribute("style","width:100%;height:"+gridSpace.toString()+"px;");
+		let space=gridSpace.toString()+"px";
+		//gridA[i].style.height=space;
+		
+		//console.log(gridA[i].style.height);
+	}
+	for(let grid of sheet.cssRules)
+	{
+		if(grid.selectorText===".gridA")
+		{
+			let space=gridSpace.toString()+"px";
+			grid.style.height=space;
+		}
 	}
 	regenMouseOver(gridB);
 }
@@ -60,7 +71,7 @@ function regenMouseOver(gridB,switch1)
 	//stylesheet.cssRules    rule.selectorText=".className"  rule.style.color="blue"
 	for(let i=0;i<gridB.length;i++)
 	{
-		console.log(cells[i]);
+		//console.log(cells[i]);
 		if(switch1!=true)
 		{
 			gridB[i].addEventListener("mouseover",(e)=>
@@ -99,6 +110,14 @@ btns[0].addEventListener("click",(e)=>
 		gridBA.setAttribute("class","gridB");
 		let gridBB=document.createElement("div");
 		gridBB.setAttribute("class","gridB");
+		gridBB.addEventListener("mouseover",(e)=>
+		{
+			e.target.style.backgroundColor="black";
+		});
+		gridBA.addEventListener("mouseover",(e)=>
+		{
+			e.target.style.backgroundColor="black";
+		});
 		arrayA[i]=gridBA;
 		arrayB[i]=gridBB;
 		mainDiv1.append(gridBA);
@@ -110,17 +129,26 @@ btns[0].addEventListener("click",(e)=>
 			container.appendChild(mainDiv2);
 			for(let grid of sheet.cssRules)
 			{	
-				console.log("entered");
+				//console.log("entered");
 				if(grid.selectorText==".gridB")
 				{
 					//console.log(grid.selectorText);
-					console.log(pixels);
+					//console.log(pixels);
 					grid.style.height=pixels;
 					grid.style.width=pixels;
 					grid.style.padding="0";
 					grid.style.margin="0";
 				}
 			}
+		}
+	}
+	for(let grid of sheet.cssRules)
+	{
+		if(grid.selectorText===".gridA")
+		{
+			grid.style.height=pixels;
+			grid.style.padding="0";
+			grid.style.margin="0";
 		}
 	}
 	//regenMouseOver(gridB,switch1);
