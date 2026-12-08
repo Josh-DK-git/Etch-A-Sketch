@@ -150,9 +150,11 @@ btns[0].addEventListener("click",(e)=>
 	}
 	let iA=0;
 	
-	let gridAA=document.querySelectorAll("gridA");
+	let gridAA=document.querySelectorAll(".gridA");
+	//console.log(gridAA.length);
 	for(let i=1;i<gridAA.length-1; i++)
 	{
+		//console.log("Testing");
 		let gridB1=document.createElement("div");
 		let gridB2=document.createElement("div");
 		gridB1.setAttribute("class","gridB");
@@ -167,10 +169,7 @@ btns[0].addEventListener("click",(e)=>
 		});
 		gridAA[i].appendChild(gridB1);
 		gridAA[i].prepend(gridB2);
-		for(let grid of sheet)
-		{
-			
-		}
+		
 	}
 	for(let grid of sheet.cssRules)
 	{
