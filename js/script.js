@@ -117,6 +117,8 @@ btns[0].addEventListener("click",(e)=>
 					console.log(pixels);
 					grid.style.height=pixels;
 					grid.style.width=pixels;
+					grid.style.padding="0";
+					grid.style.margin="0";
 				}
 			}
 		}
