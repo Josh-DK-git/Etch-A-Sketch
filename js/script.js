@@ -53,19 +53,23 @@ function generateDivs(input)
 	}
 	regenMouseOver(gridB);
 }
+let cells=new Array();
 generateDivs(input);
 function regenMouseOver(gridB,switch1)
 {
 	//stylesheet.cssRules    rule.selectorText=".className"  rule.style.color="blue"
 	for(let i=0;i<gridB.length;i++)
 	{
+		console.log(cells[i]);
 		if(switch1!=true)
 		{
 			gridB[i].addEventListener("mouseover",(e)=>
 			{
 				e.target.style.backgroundColor="black";
 			});
+			cells[i]=i;
 		}
+		
 	}
 }
 let gribBA=document.querySelectorAll(".gridB");
@@ -77,31 +81,47 @@ btns[0].addEventListener("click",(e)=>
 	let switch1=true;
 	input=input+2;
 	gridSpaceADD=exponentCancel/input;
-	
+	let pixels=gridSpaceADD.toString()+"px;";
+	console.log(pixels);
 	let mainDiv1=document.createElement("div");
 	mainDiv1.setAttribute("class","gridA")
 	
 	let mainDiv2=document.createElement("div");
 	mainDiv2.setAttribute("class","gridA");
-	
-	let mainDiv3=document.createElement("div");
-	mainDiv3.setAttribute("class","gridA");	
-	
-	container.prepend(mainDiv1);
-	container.appendChild(mainDiv2);
-	let gridA=document.querySelectorAll(".gridA");
-	for(let i=0;i<gridA.length;i++)
-	{
-		let gridB1=document.createElement("div");
-		gridB1.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
-		let gridB2=document.createElement("div");
-		gridB2.setAttribute("style","width:"+gridSpaceADD.toString()+"px;height:"+gridSpaceADD.toString()+"px;");
-		gridA[i].prepend(gridB1);
-		gridA[i].appendChild(gridB2);
-		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
+	//create 16 elements + 2 each time the user increases 
+	let enter=false;
+	let arrayA=new Array();
+	let arrayB=new Array();
+	for(let i=0;i<input;i++)
+	{	
+		//console.log(i);
+ 		let gridBA=document.createElement("div");
+		gridBA.setAttribute("class","gridB");
+		let gridBB=document.createElement("div");
+		gridBB.setAttribute("class","gridB");
+		arrayA[i]=gridBA;
+		arrayB[i]=gridBB;
+		mainDiv1.append(gridBA);
+		mainDiv2.append(gridBB);
+		if(i<input-1)
+		{
+			
+			container.prepend(mainDiv1);
+			container.appendChild(mainDiv2);
+			for(let grid of sheet.cssRules)
+			{	
+				console.log("entered");
+				if(grid.selectorText==".gridB")
+				{
+					//console.log(grid.selectorText);
+					console.log(pixels);
+					grid.style.height="200px";
+					grid.style.width=pixels;
+				}
+			}
+		}
 	}
-	let gridB=document.querySelectorAll(".gridB");
-	regenMouseOver(gridB,switch1);
+	//regenMouseOver(gridB,switch1);
 });
 btns[1].addEventListener("click",(e)=>
 {
