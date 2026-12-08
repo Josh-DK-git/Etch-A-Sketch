@@ -54,30 +54,27 @@ function generateDivs(input)
 	regenMouseOver(gridB);
 }
 generateDivs(input);
-function regenMouseOver(gridB)
+function regenMouseOver(gridB,switch1)
 {
 	//stylesheet.cssRules    rule.selectorText=".className"  rule.style.color="blue"
-
-	for(let data of gridB)
+	for(let i=0;i<gridB.length;i++)
 	{
-		data.addEventListener("mouseover",(e)=>
+		if(switch1!=true)
 		{
-			for(let rules of sheet.cssRules)
+			gridB[i].addEventListener("mouseover",(e)=>
 			{
-				if(rules.selectorText===".gridB")
-				{
-					rules.style.width=gridSpace.toString()+"px;";
-					rules.style.height=gridSpace.toString()+"px;";
-					e.target.style.backgroundColor="black";
-				}
-			}
-		});
+				e.target.style.backgroundColor="black";
+			});
+		}
 	}
 }
+let gribBA=document.querySelectorAll(".gridB");
+
 let btns=document.querySelectorAll(".pixels");
 let exponentCancel=gridSpaceADD;
 btns[0].addEventListener("click",(e)=>
 {
+	let switch1=true;
 	input=input+2;
 	gridSpaceADD=exponentCancel/input;
 	
@@ -104,7 +101,7 @@ btns[0].addEventListener("click",(e)=>
 		gridA[i].setAttribute("style","width:100%;height:"+gridSpaceADD.toString()+"px;");
 	}
 	let gridB=document.querySelectorAll(".gridB");
-	regenMouseOver(gridB);
+	regenMouseOver(gridB,switch1);
 });
 btns[1].addEventListener("click",(e)=>
 {
