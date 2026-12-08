@@ -118,8 +118,8 @@ btns[0].addEventListener("click",(e)=>
 		{
 			e.target.style.backgroundColor="black";
 		});
-		arrayA[i]=gridBA;
-		arrayB[i]=gridBB;
+		//arrayA[i]=gridBA;
+		//arrayB[i]=gridBB;
 		mainDiv1.append(gridBA);
 		mainDiv2.append(gridBB);
 		if(i<input-1)
@@ -141,9 +141,19 @@ btns[0].addEventListener("click",(e)=>
 				}
 			}
 		}
+		let gridBA=document.createElement("div");
+		let gridBB=document.createElement("div");
+		gridBB.setAttribute("class","gridB");
+		gridBA.setAttribute("class","gridB");
+		arrayA[i]=gridBA;
+		arrayA[i]=gridAA;
 	}
+	let iA=0;
+	
+	let gridAA=document.querySelector("gridA");
 	for(let grid of sheet.cssRules)
 	{
+		gridAA[iA]=
 		if(grid.selectorText===".gridA")
 		{
 			grid.style.height=pixels;
@@ -152,6 +162,7 @@ btns[0].addEventListener("click",(e)=>
 		}
 	}
 	//regenMouseOver(gridB,switch1);
+	
 });
 btns[1].addEventListener("click",(e)=>
 {
