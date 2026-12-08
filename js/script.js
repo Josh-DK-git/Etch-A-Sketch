@@ -1,7 +1,7 @@
 console.log("Testing");
 let body=document.querySelector("body");
 let input=16;
-const stylesheet=document.styleSheets[0];
+const sheet=document.styleSheets[0];
 
 
 let container=document.createElement("div");
@@ -56,15 +56,20 @@ function generateDivs(input)
 generateDivs(input);
 function regenMouseOver(gridB)
 {
-		
+	//stylesheet.cssRules    rule.selectorText=".className"  rule.style.color="blue"
+
 	for(let data of gridB)
 	{
-		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
 		data.addEventListener("mouseover",(e)=>
 		{
-			if(data.style.backgroundColor!=="black")
+			for(let rules of sheet.cssRules)
 			{
-				data.style.backgroundColor="black";
+				if(rules.selectorText===".gridB")
+				{
+					rules.style.width=gridSpace.toString()+"px;";
+					rules.style.height=gridSpace.toString()+"px;";
+					e.target.style.backgroundColor="black";
+				}
 			}
 		});
 	}
