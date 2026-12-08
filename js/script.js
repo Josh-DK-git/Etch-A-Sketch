@@ -81,7 +81,7 @@ btns[0].addEventListener("click",(e)=>
 	let switch1=true;
 	input=input+2;
 	gridSpaceADD=exponentCancel/input;
-	let pixels=gridSpaceADD.toString()+"px;";
+	let pixels=gridSpaceADD.toString()+"px";
 	console.log(pixels);
 	let mainDiv1=document.createElement("div");
 	mainDiv1.setAttribute("class","gridA")
@@ -115,7 +115,7 @@ btns[0].addEventListener("click",(e)=>
 				{
 					//console.log(grid.selectorText);
 					console.log(pixels);
-					grid.style.height="200px";
+					grid.style.height=pixels;
 					grid.style.width=pixels;
 				}
 			}
