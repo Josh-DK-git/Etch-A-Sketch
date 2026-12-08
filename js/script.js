@@ -150,19 +150,37 @@ btns[0].addEventListener("click",(e)=>
 	}
 	let iA=0;
 	
-	let gridAA=document.querySelector("gridA");
+	let gridAA=document.querySelectorAll("gridA");
+	for(let i=1;i<gridAA.length-1; i++)
+	{
+		let gridB1=document.createElement("div");
+		let gridB2=document.createElement("div");
+		gridB1.setAttribute("class","gridB");
+		gridB2.setAttribute("class","gridB");
+		gridB1.addEventListener("mouseover",(e)=>
+		{
+			e.target.style.backgroundColor="black";
+		});
+		gridB2.addEventListener("mouseover",(e)=>
+		{
+			e.target.style.backgroundColor="black";
+		});
+		gridAA[i].appendChild(gridB1);
+		gridAA[i].prepend(gridB2);
+		for(let grid of sheet)
+		{
+			
+		}
+	}
 	for(let grid of sheet.cssRules)
 	{
-		console.log(grid);
+		console.log(grid.selectorText);
 		if(grid.selectorText===".gridA")
 		{
 			grid.style.height=pixels;
 			grid.style.padding="0";
 			grid.style.margin="0";
-			for(let i=0;i<arrayA.length;i++)
-			{
-				
-			}
+			
 		}
 	}
 	//regenMouseOver(gridB,switch1);
