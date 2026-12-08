@@ -1,6 +1,8 @@
 console.log("Testing");
 let body=document.querySelector("body");
 let input=16;
+const stylesheet=document.styleSheets[0];
+
 
 let container=document.createElement("div");
 let widthScreen=window.innerWidth;
@@ -54,7 +56,7 @@ function generateDivs(input)
 generateDivs(input);
 function regenMouseOver(gridB)
 {
-	
+		
 	for(let data of gridB)
 	{
 		data.setAttribute("style","width:"+gridSpace.toString()+"px;height:"+gridSpace.toString()+"px;")
@@ -103,3 +105,4 @@ btns[1].addEventListener("click",(e)=>
 {
 	input--;
 });
+
