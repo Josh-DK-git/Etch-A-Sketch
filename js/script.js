@@ -141,24 +141,28 @@ btns[0].addEventListener("click",(e)=>
 				}
 			}
 		}
-		let gridBA=document.createElement("div");
-		let gridBB=document.createElement("div");
-		gridBB.setAttribute("class","gridB");
-		gridBA.setAttribute("class","gridB");
-		arrayA[i]=gridBA;
-		arrayA[i]=gridAA;
+		let gridBA1=document.createElement("div");
+		let gridBB1=document.createElement("div");
+		gridBB1.setAttribute("class","gridB");
+		gridBA1.setAttribute("class","gridB");
+		arrayA[i]=gridBA1;
+		arrayA[i]=gridBB1;
 	}
 	let iA=0;
 	
 	let gridAA=document.querySelector("gridA");
 	for(let grid of sheet.cssRules)
 	{
-		gridAA[iA]=
+		console.log(grid);
 		if(grid.selectorText===".gridA")
 		{
 			grid.style.height=pixels;
 			grid.style.padding="0";
 			grid.style.margin="0";
+			for(let i=0;i<arrayA.length;i++)
+			{
+				
+			}
 		}
 	}
 	//regenMouseOver(gridB,switch1);
