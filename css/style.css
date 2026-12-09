@@ -1,5 +1,8 @@
 
-
+@font-face
+{
+	
+}
 body
 {
 	display:flex;
@@ -10,6 +13,7 @@ body
 	align-items:center;
 	height:100vh;
 	justify-content:flex-end;
+	background:linear-gradient(rgb(227,230,210),black);
 }
 .gridA
 {
@@ -48,4 +52,19 @@ body
 	display:flex;
 	justify-content:space-between;
 	gap:50px;
+}
+button
+{
+	background-color: rgb(13,242,215);
+	border:5px solid rgb(242,13,14);
+	border-radius:12px;
+	color:rgb(242,13,14);
+	font-size:18px;
+	padding:5px;
+	height:60px;
+	font-weight:800;
+}
+h1
+{
+	color:black;
 }

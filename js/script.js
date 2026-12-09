@@ -42,7 +42,8 @@ function generateDivs(input)
 		container.appendChild(mainDiv);
 	}
 	body.appendChild(container);
-	container.setAttribute("style","border:1px solid black;width:"+square.toString()+"px;height:"+square.toString()+"px;");
+	
+	container.setAttribute("style","background-color:white;border:5px dashed black;width:"+square.toString()+"px;height:"+square.toString()+"px;");
 	let gridA=document.querySelectorAll(".gridA");
 	let gridB=document.querySelectorAll(".gridB");
 	//console.log(gridB.length);
@@ -182,6 +183,13 @@ btns[0].addEventListener("click",(e)=>
 btns[1].addEventListener("click",(e)=>
 {
 	let gridA=document.querySelectorAll(".gridA");
+	//gridSpaceAdd input
+	//gridspace is a stored size input is the multiplecation variable
+	input=input-2;
+	let gridSpaceAdd1=exponentCancel/input;
+	console.log(input);
+	console.log(gridSpaceADD);
+	let val=gridSpaceAdd1.toString()+"px";
 	try
 	{	
 		gridA[0].remove();
@@ -197,6 +205,20 @@ btns[1].addEventListener("click",(e)=>
 				{
 					gridB[i1].remove();
 				}
+			}
+		}
+		for(let grid of sheet.cssRules)
+		{
+			console.log(val);
+			if(grid.selectorText==".gridA")
+			{
+				grid.style.height=val;
+				//grid.style.width=val;
+			}
+			if(grid.selectorText==".gridB")
+			{
+				grid.style.width=val;
+				grid.style.height=val;
 			}
 		}
 	}
