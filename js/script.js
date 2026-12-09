@@ -12,6 +12,15 @@ let gridSpace;
 let gridSpaceADD;
 let square=0;
 
+if(widthScreen<=900)
+{
+	let h1Heading=document.querySelector("h1");
+	h1Heading.remove();
+	let h1=document.createElement("h1");
+	h1.textContent="Etch A_Sketch";
+	body.prepend(h1);
+}
+
 function generateDivs(input)
 {
 	widthScreen=widthScreen-100;
@@ -227,7 +236,7 @@ btns[1].addEventListener("click",(e)=>
 		console.log(err);
 	}
 });
-let mouse1=mouseIn("rgba(0,0,0,0.1)");
+let mouse1=mouseIn("rgb(13,242,215)");
 let mouse2=mouseOut("white");
 function mouseOut(color)
 {
