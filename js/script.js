@@ -200,3 +200,18 @@ reset.addEventListener("click",(e)=>
 		grid.style.backgroundColor="white";
 	}
 });
+let ctrl=document.querySelector(".ctrl");
+
+function activate()
+{
+	
+}
+
+ctrl.addEventListener("keydown",(e)=>
+{
+	console.log(e.key);
+});
+ctrl.addEventListener("click",(e)=>
+{
+	activate();
+});
