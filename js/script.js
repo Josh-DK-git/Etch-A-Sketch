@@ -183,15 +183,25 @@ btns[1].addEventListener("click",(e)=>
 {
 	
 });
-
+let mouse1=mouseIn("rgba(0,0,0,0.1)");
+let mouse2=mouseOut("white");
+function mouseOut(color)
+{
+	return (val)=>{val.target.style.backgroundColor=color};
+}
+function mouseIn(color)
+{
+	return (val)=>{val.target.style.backgroundColor=color};
+}
 let reset=document.querySelector(".Reset");
 reset.addEventListener("click",(e)=>
 {
 	let gridBs=document.querySelectorAll(".gridB");
-	for(let grid of gridBs)
+	for(let i=0;i<gridBs.length;i++)
 	{
-		console.log(grid.backgroundColor);
-		grid.style.backgroundColor="white";
+		gridBs[i].style.backgroundColor="white";
+		gridBs[i].addEventListener("mouseenter",mouse1);
+		gridBs[i].addEventListener("mouseleave",mouse2);
 	}
 });
 let ctrl=document.querySelector(".ctrl");
@@ -208,6 +218,12 @@ function colorChange(color)
 function activate()
 {
 	stop=false;
+	let gridBa=document.querySelectorAll(".gridB");
+	for(let i=0;i<gridBa.length;i++)
+	{
+		gridBa[i].removeEventListener("mouseenter",mouse1);
+		gridBa[i].removeEventListener("mouseleave",mouse2);
+	}
 	regenMouseOver();
 	
 }
@@ -217,12 +233,37 @@ function deActivate()
 	for(let i=0;i<gridB.length;i++)
 	{
 		gridB[i].removeEventListener("mouseover",black);
+		if(gridB[i].style.backgroundColor!=="black")
+		{
+			gridB[i].addEventListener("mouseenter",mouse1);
+			gridB[i].addEventListener("mouseleave",mouse2)
+		}
 	}
 }
 let onOff=true;
-ctrl.addEventListener("keydown",(e)=>
+
+window.addEventListener("keydown",(e)=>
 {
 	console.log(e.key);
+	if(e.key=="Control")
+	{
+		console.log("pressed");
+		switch(onOff)
+		{
+			case true :
+			{
+				onOff=false;
+				activate();
+			}
+			break;
+			case false :
+			{
+				onOff=true;
+				deActivate()
+			}
+			break;
+		}
+	}
 });
 ctrl.addEventListener("click",(e)=>
 {
