@@ -194,8 +194,10 @@ function mouseIn(color)
 	return (val)=>{val.target.style.backgroundColor=color};
 }
 let reset=document.querySelector(".Reset");
-reset.addEventListener("click",(e)=>
+
+function resetFunc()
 {
+	
 	let gridBs=document.querySelectorAll(".gridB");
 	for(let i=0;i<gridBs.length;i++)
 	{
@@ -203,7 +205,14 @@ reset.addEventListener("click",(e)=>
 		gridBs[i].addEventListener("mouseenter",mouse1);
 		gridBs[i].addEventListener("mouseleave",mouse2);
 	}
+}
+
+reset.addEventListener("click",(e)=>
+{
+	resetFunc();
+	
 });
+
 let ctrl=document.querySelector(".ctrl");
 const black=colorChange("black");
 function colorChange(color)
@@ -241,13 +250,18 @@ function deActivate()
 	}
 }
 let onOff=true;
-
 window.addEventListener("keydown",(e)=>
 {
-	console.log(e.key);
+	if(e.key=="Alt")
+	{
+		resetFunc();
+	}
+});
+console.log(onOff);
+window.addEventListener("keydown",(e)=>
+{
 	if(e.key=="Control")
 	{
-		console.log("pressed");
 		switch(onOff)
 		{
 			case true :
