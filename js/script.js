@@ -62,24 +62,23 @@ function generateDivs(input)
 			grid.style.height=space;
 		}
 	}
-	regenMouseOver(gridB);
+	//regenMouseOver(gridB);
 }
 let cells=new Array();
 generateDivs(input);
-function regenMouseOver(gridB,switch1)
+function regenMouseOver()
 {
+	
+	let gridB=document.querySelectorAll(".gridB");
 	//stylesheet.cssRules    rule.selectorText=".className"  rule.style.color="blue"
 	for(let i=0;i<gridB.length;i++)
 	{
 		//console.log(cells[i]);
-		if(switch1!=true)
-		{
-			gridB[i].addEventListener("mouseover",(e)=>
-			{
-				e.target.style.backgroundColor="black";
-			});
+		
+		
+			gridB[i].addEventListener("mouseover",black);
 			cells[i]=i;
-		}
+		
 		
 	}
 }
@@ -87,6 +86,7 @@ let gribBA=document.querySelectorAll(".gridB");
 
 let btns=document.querySelectorAll(".pixels");
 let exponentCancel=gridSpaceADD;
+let stop=false;
 btns[0].addEventListener("click",(e)=>
 {
 	let switch1=true;
@@ -110,14 +110,8 @@ btns[0].addEventListener("click",(e)=>
 		gridBA.setAttribute("class","gridB");
 		let gridBB=document.createElement("div");
 		gridBB.setAttribute("class","gridB");
-		gridBB.addEventListener("mouseover",(e)=>
-		{
-			e.target.style.backgroundColor="black";
-		});
-		gridBA.addEventListener("mouseover",(e)=>
-		{
-			e.target.style.backgroundColor="black";
-		});
+		gridBB.addEventListener("mouseover",black);
+		gridBA.addEventListener("mouseover",black);
 		//arrayA[i]=gridBA;
 		//arrayB[i]=gridBB;
 		mainDiv1.append(gridBA);
@@ -159,14 +153,8 @@ btns[0].addEventListener("click",(e)=>
 		let gridB2=document.createElement("div");
 		gridB1.setAttribute("class","gridB");
 		gridB2.setAttribute("class","gridB");
-		gridB1.addEventListener("mouseover",(e)=>
-		{
-			e.target.style.backgroundColor="black";
-		});
-		gridB2.addEventListener("mouseover",(e)=>
-		{
-			e.target.style.backgroundColor="black";
-		});
+		gridB1.addEventListener("mouseover",black);
+		gridB2.addEventListener("mouseover",black);
 		gridAA[i].appendChild(gridB1);
 		gridAA[i].prepend(gridB2);
 		
@@ -201,17 +189,48 @@ reset.addEventListener("click",(e)=>
 	}
 });
 let ctrl=document.querySelector(".ctrl");
+const black=colorChange("black");
+function colorChange(color)
+{
+	console.log(stop);
+	if(stop==false)
+		return (e)=>{e.target.style.backgroundColor=color};
+	else
+		return (e)=>{};
+}
 
 function activate()
 {
+	stop=false;
+	regenMouseOver();
 	
 }
-
+function deActivate()
+{
+	stop=true;
+}
+let onOff=true;
 ctrl.addEventListener("keydown",(e)=>
 {
 	console.log(e.key);
 });
 ctrl.addEventListener("click",(e)=>
 {
-	activate();
+	console.log(onOff+"Activation Methods");
+	switch(onOff)
+	{
+		case true :
+		{
+			onOff=false;
+			activate();
+		}
+		break;
+		case false :
+		{
+			onOff=true;
+			deActivate()
+		}
+		break;
+	}
 });
+
