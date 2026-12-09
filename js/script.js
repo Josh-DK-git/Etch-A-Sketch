@@ -236,7 +236,16 @@ btns[1].addEventListener("click",(e)=>
 		console.log(err);
 	}
 });
-let mouse1=mouseIn("rgb(13,242,215)");
+let randomColor=()=>
+{
+	let r=Math.floor(Math.random()*255);
+	let g=Math.floor(Math.random()*255);
+	let b=Math.floor(Math.random()*255);
+	let string="rgb("+r.toString()+","+g.toString()+","+b.toString()+")";
+	//console.log(string);
+	return string;
+};
+let mouse1=mouseIn(randomColor());
 let mouse2=mouseOut("white");
 function mouseOut(color)
 {
@@ -244,7 +253,7 @@ function mouseOut(color)
 }
 function mouseIn(color)
 {
-	return (val)=>{val.target.style.backgroundColor=color};
+	return (val)=>{val.target.style.backgroundColor=randomColor()};
 }
 let reset=document.querySelector(".Reset");
 
