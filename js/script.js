@@ -87,7 +87,7 @@ let gribBA=document.querySelectorAll(".gridB");
 
 let btns=document.querySelectorAll(".pixels");
 let exponentCancel=gridSpaceADD;
-btns[1].addEventListener("click",(e)=>
+btns[0].addEventListener("click",(e)=>
 {
 	let switch1=true;
 	input=input+2;
@@ -185,20 +185,18 @@ btns[1].addEventListener("click",(e)=>
 	//regenMouseOver(gridB,switch1);
 	
 });
-btns[0].addEventListener("click",(e)=>
-{
-	console.log("reset button");
-	for(let gridb of sheet.cssRules)
-	{
-		if(gridb.selectorText==".gridB")
-		{
-			console.log("testing");
-			gridb.style.backgroundColor="blue";
-		}
-	}
-});
 btns[1].addEventListener("click",(e)=>
 {
-	input--;
+	
 });
 
+let reset=document.querySelector(".Reset");
+reset.addEventListener("click",(e)=>
+{
+	let gridBs=document.querySelectorAll(".gridB");
+	for(let grid of gridBs)
+	{
+		console.log(grid.backgroundColor);
+		grid.style.backgroundColor="white";
+	}
+});
