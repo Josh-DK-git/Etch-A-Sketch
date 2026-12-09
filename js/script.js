@@ -257,9 +257,10 @@ window.addEventListener("keydown",(e)=>
 		resetFunc();
 	}
 });
-console.log(onOff);
+
 window.addEventListener("keydown",(e)=>
 {
+	
 	if(e.key=="Control")
 	{
 		switch(onOff)
