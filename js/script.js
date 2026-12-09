@@ -181,7 +181,29 @@ btns[0].addEventListener("click",(e)=>
 });
 btns[1].addEventListener("click",(e)=>
 {
-	
+	let gridA=document.querySelectorAll(".gridA");
+	try
+	{	
+		gridA[0].remove();
+		gridA[gridA.length-1].remove();
+		console.log(gridA.length);
+		let len=gridA.length;
+		for(let i=0;i<len;i++)
+		{
+			let gridB=gridA[i].children;
+			for(let i1=0;i1<gridB.length;i1++)
+			{
+				if(i1==0 || i1==gridB.length-1)
+				{
+					gridB[i1].remove();
+				}
+			}
+		}
+	}
+	catch(err)
+	{
+		console.log(err);
+	}
 });
 let mouse1=mouseIn("rgba(0,0,0,0.1)");
 let mouse2=mouseOut("white");
@@ -299,4 +321,3 @@ ctrl.addEventListener("click",(e)=>
 		break;
 	}
 });
-
