@@ -110,8 +110,11 @@ btns[0].addEventListener("click",(e)=>
 		gridBA.setAttribute("class","gridB");
 		let gridBB=document.createElement("div");
 		gridBB.setAttribute("class","gridB");
-		gridBB.addEventListener("mouseover",black);
-		gridBA.addEventListener("mouseover",black);
+		if(onOff==false)
+		{	
+			gridBB.addEventListener("mouseover",black);
+			gridBA.addEventListener("mouseover",black);
+		}
 		//arrayA[i]=gridBA;
 		//arrayB[i]=gridBB;
 		mainDiv1.append(gridBA);
@@ -153,8 +156,11 @@ btns[0].addEventListener("click",(e)=>
 		let gridB2=document.createElement("div");
 		gridB1.setAttribute("class","gridB");
 		gridB2.setAttribute("class","gridB");
-		gridB1.addEventListener("mouseover",black);
-		gridB2.addEventListener("mouseover",black);
+		if(onOff==false)
+		{	
+			gridB1.addEventListener("mouseover",black);
+			gridB2.addEventListener("mouseover",black);
+		}
 		gridAA[i].appendChild(gridB1);
 		gridAA[i].prepend(gridB2);
 		
