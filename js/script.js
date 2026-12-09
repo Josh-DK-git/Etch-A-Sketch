@@ -207,7 +207,11 @@ function activate()
 }
 function deActivate()
 {
-	stop=true;
+	let gridB=document.querySelectorAll(".gridB");
+	for(let i=0;i<gridB.length;i++)
+	{
+		gridB[i].removeEventListener("mouseover",black);
+	}
 }
 let onOff=true;
 ctrl.addEventListener("keydown",(e)=>
